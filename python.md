@@ -22,7 +22,7 @@
 
 ### 03. Управление потоком
 
-- [ ] 1.  Условия: `if`, `elif`, `else`
+- [x] 1.  Условия: `if`, `elif`, `else`
 - [ ] 2.  Циклы: `for`, `while`, `range`, `break`, `continue`
 - [ ] 3.  `match` / `case`
 
