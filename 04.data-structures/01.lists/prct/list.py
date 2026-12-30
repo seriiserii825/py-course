@@ -1,0 +1,11 @@
+items = [1, 2, 3]
+print(items)
+items.append(4)
+print(items)
+items.insert(1, 10)
+print(items)
+items.pop(0)
+print(items)
+items.remove(3)
+print(items)
+print(items[-1], len(items))
