@@ -102,6 +102,7 @@ def main():
     games = 0
 
     while True:
+        print(f"{'=' * 20}")
         word = choose_word(words)
         is_win = play(word, 8)
         if is_win:
