@@ -24,7 +24,7 @@ f(*[1, 2, 3], **{"y": 4})
 
 ## 2. Приветствие
 
-- [ ] Напиши `greet(name, greeting="Привет", punctuation="!")`. Вызови её,
+- [ ] Напиши `greet(name, greeting="Hello", punctuation="!")`. Вызови её,
   изменив только `punctuation`.
 
 ## 3. Исправь ошибку
@@ -33,7 +33,7 @@ f(*[1, 2, 3], **{"y": 4})
 
 ```python
 def create_cart(owner, items=[]):
-    items.append(f"подарок для {owner}")
+    items.append(f"gift for {owner}")
     return items
 
 
@@ -55,10 +55,10 @@ print(create_cart("Bob"))
 
 ```python
 users = [
-    {"name": "Ann", "city": "Кишинёв", "age": 30},
-    {"name": "Bob", "city": "Бельцы", "age": 30},
+    {"name": "Ann", "city": "Chisinau", "age": 30},
+    {"name": "Bob", "city": "Balti", "age": 30},
 ]
-print(find_users(users, city="Кишинёв", age=30))
+print(find_users(users, city="Chisinau", age=30))
 ```
 
 ## 6. Только по имени

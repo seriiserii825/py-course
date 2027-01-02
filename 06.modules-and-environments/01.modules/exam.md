@@ -23,17 +23,17 @@ exam/
 ```
 
 ```text
-Рыцарь  [#######...] 21/30
-Гоблин  [###.......] 4/12
-Твой ход (атака, лечение, побег): атака
-Рыцарь бьёт на 6. Гоблин побеждён!
+Knight  [#######...] 21/30
+Goblin  [###.......] 4/12
+Your turn (attack, heal, run): attack
+Knight hits for 6. Goblin is defeated!
 ```
 
 ## Этап 1. Бойцы
 
 - [ ] В `units.py` создай словарь шаблонов `UNITS` с полями `hp`, `power` и
-      `defense`: `Рыцарь` (здоровье 30, сила 4, защита 2), `Гоблин` (12, 3, 0),
-      `Тролль` (25, 5, 1).
+      `defense`: `Knight` (здоровье 30, сила 4, защита 2), `Goblin` (12, 3, 0),
+      `Troll` (25, 5, 1).
 - [ ] `create_unit(name)` возвращает **новый** словарь бойца с полями `hp` и
       `max_hp`. Раненый гоблин не должен портить следующего.
 
@@ -49,8 +49,8 @@ exam/
 `roll` передаётся как аргумент, чтобы проверять правила без случайности:
 
 ```python
-knight = create_unit("Рыцарь")
-goblin = create_unit("Гоблин")
+knight = create_unit("Knight")
+goblin = create_unit("Goblin")
 print(attack(knight, goblin, lambda: 3))  # 7
 print(goblin["hp"])                       # 5
 ```

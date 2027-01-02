@@ -39,9 +39,9 @@ players = [
       (`best_player`), начиная с самой сильной:
 
 ```text
-Lynx: 1610, лучший Kate
-Wolf: 1515, лучший bob
-Bear: 1200, лучший Max
+Lynx: 1610, best: Kate
+Wolf: 1515, best: bob
+Bear: 1200, best: Max
 ```
 
 ## Этап 3. Конвейер

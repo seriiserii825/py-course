@@ -13,11 +13,11 @@
 `React.createElement`:
 
 ```python
-print(tag("a", "Курс ", tag("b", "Python"), href="/python"))
+print(tag("a", "Course ", tag("b", "Python"), href="/python"))
 ```
 
 ```text
-<a href="/python">Курс <b>Python</b></a>
+<a href="/python">Course <b>Python</b></a>
 ```
 
 Все функции **возвращают** строку. Печатает только код внизу файла.
@@ -30,9 +30,9 @@ print(tag("a", "Курс ", tag("b", "Python"), href="/python"))
 
 ```python
 print(tag("p"))                       # <p></p>
-print(tag("p", "Привет", 5))          # <p>Привет5</p>
-print(tag("div", id="main", lang="ru"))
-# <div id="main" lang="ru"></div>
+print(tag("p", "Hello", 5))           # <p>Hello5</p>
+print(tag("div", id="main", lang="en"))
+# <div id="main" lang="en"></div>
 ```
 
 ## Этап 2. Особые атрибуты
@@ -95,7 +95,7 @@ print(make_table(users))
 
 ## Этап 6. Страница
 
-- [ ] `page(title, *content, lang="ru")` возвращает целую страницу, начиная с
+- [ ] `page(title, *content, lang="en")` возвращает целую страницу, начиная с
       `<!DOCTYPE html>`.
 - [ ] `html` — страница о себе: заголовок, список, таблица, ссылка. Выведи её,
       сохрани в файл и открой в браузере:

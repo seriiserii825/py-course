@@ -35,10 +35,10 @@ cd ~/Documents/python/py-practice/06/02
 from rich.console import Console
 from rich.table import Table
 
-table = Table(title="Магазин")
-table.add_column("Товар")
-table.add_column("Цена")
-table.add_row("Хлеб", "12")
+table = Table(title="Shop")
+table.add_column("Product")
+table.add_column("Price")
+table.add_row("Bread", "12")
 
 Console().print(table)
 ```

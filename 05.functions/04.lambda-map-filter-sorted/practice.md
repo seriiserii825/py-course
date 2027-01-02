@@ -29,15 +29,15 @@ print((lambda a, b: a * b)(3, 4))
 
 ```python
 products = [
-    {"name": "сыр", "price": 90, "count": 3},
-    {"name": "хлеб", "price": 12, "count": 10},
-    {"name": "молоко", "price": 25, "count": 3},
+    {"name": "cheese", "price": 90, "count": 3},
+    {"name": "bread", "price": 12, "count": 10},
+    {"name": "milk", "price": 25, "count": 3},
 ]
 ```
 
 ## 3. Частое слово
 
-- [ ] `text` — любая строка, `counts` — словарь «слово — сколько раз
+- [ ] `text` — любая строка на английском, `counts` — словарь «слово — сколько раз
   встретилось».
 - [ ] `top_words` — три самых частых слова. Подсказка:
   `sorted(counts.items(), ...)`.
