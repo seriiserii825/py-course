@@ -25,7 +25,8 @@ print(tag("a", "Курс ", tag("b", "Python"), href="/python"))
 ## Этап 1. Тег
 
 - [ ] `tag(name, *children, **attrs)` собирает тег. Детей может быть сколько
-      угодно, числа превращай в строки.
+      угодно, числа превращай в строки. Внутри: `content` — склеенные дети,
+      `attributes` — склеенные атрибуты.
 
 ```python
 print(tag("p"))                       # <p></p>
@@ -54,7 +55,8 @@ print(tag("p", data_id=7))
       добавляет `target="_blank"`. Вызов `link("a", "/", True)` должен давать
       `TypeError`.
 - [ ] `make_list(*items, ordered=False, **attrs)` возвращает `<ul>` или `<ol>`.
-      Остальные атрибуты уходят самому списку.
+      Остальные атрибуты уходят самому списку. Внутри: `list_tag` — `"ul"` или
+      `"ol"`, `list_items` — готовые `<li>`.
 
 ```python
 print(make_list("a", "b", ordered=True, class_="menu"))
@@ -68,6 +70,7 @@ print(make_list("a", "b", ordered=True, class_="menu"))
 - [ ] `make_table(rows, columns=None, **attrs)` строит таблицу из списка
       словарей. Без `columns` берутся ключи первого словаря. Если ключа нет,
       ячейка пустая. Для пустого `rows` без `columns` верни пустую таблицу.
+      Внутри: `header` — строка заголовков, `body` — список остальных строк.
 
 ```python
 users = [{"name": "Ann", "age": 30}, {"name": "Bob"}]
@@ -85,16 +88,17 @@ print(make_table(users))
 ## Этап 5. Общие настройки
 
 - [ ] `merge_attrs(*dicts, **extra)` объединяет сколько угодно словарей, правый
-      побеждает. Исходные словари не меняются.
+      побеждает. Исходные словари не меняются. Внутри: `merged` — новый словарь.
 - [ ] Создай `BUTTON = {"class_": "btn", "type": "button"}` и сделай три кнопки
-      через `tag("button", "OK", **merge_attrs(BUTTON, ...))`.
+      через `tag("button", "OK", **merge_attrs(BUTTON, ...))`. Сохрани их в
+      `save_button`, `cancel_button` и `delete_button`.
 
 ## Этап 6. Страница
 
 - [ ] `page(title, *content, lang="ru")` возвращает целую страницу, начиная с
       `<!DOCTYPE html>`.
-- [ ] Собери страницу о себе: заголовок, список, таблица, ссылка. Сохрани её и
-      открой в браузере:
+- [ ] `html` — страница о себе: заголовок, список, таблица, ссылка. Выведи её,
+      сохрани в файл и открой в браузере:
 
 ```bash
 python exam.py > page.html

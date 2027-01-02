@@ -28,7 +28,8 @@ cd ~/Documents/python/py-practice/06/02
 
 ## 4. Таблица
 
-- [ ] Выведи через `rich` таблицу из трёх товаров с ценами. Начни с этого:
+- [ ] Выведи через `rich` таблицу `table` из трёх товаров с ценами. Начни с
+  этого:
 
 ```python
 from rich.console import Console

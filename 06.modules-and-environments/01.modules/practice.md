@@ -57,7 +57,8 @@ bank/
 └── operations.py  deposit(account, amount), withdraw(account, amount)
 ```
 
-- [ ] В `main.py` создай счёт, пополни его и сними часть денег.
+- [ ] В `main.py` создай счёт `account`, пополни его и сними часть денег. В
+  словаре счёта — ключи `owner` и `balance`.
 - [ ] Сделай, чтобы работало `from bank import create_account`.
 
 ## 5. Запуск модуля пакета

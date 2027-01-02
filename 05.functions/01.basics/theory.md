@@ -166,6 +166,32 @@ print(with_item(cart, "сыр"))  # ['хлеб', 'сыр']
 print(cart)                    # ['хлеб']
 ```
 
+То же самое при записи по индексу: `numbers[i] = ...` кладёт значение в ячейку
+**того же** списка, а comprehension только читает его и собирает **новый**:
+
+```python
+def add_one_in_place(numbers):
+    for i in range(len(numbers)):
+        numbers[i] += 1
+    return numbers
+
+
+def add_one(numbers):
+    return [n + 1 for n in numbers]
+
+
+a = [1, 2]
+print(add_one_in_place(a), a)  # [2, 3] [2, 3]
+
+b = [1, 2]
+print(add_one(b), b)           # [2, 3] [1, 2]
+```
+
+`return` не спасает: первая функция возвращает тот же список, который изменила.
+
+`range(len(numbers))` нужен, потому что для записи требуется индекс. В цикле
+`for n in numbers` строка `n += 1` список не изменит: `n` — лишь имя для числа.
+
 ## Docstring: описание функции
 
 Строка сразу после `def` — описание. Его показывают редактор и `help()`:
@@ -189,6 +215,31 @@ def repeat(text: str, times: int) -> str:
 
 
 print(repeat("ab", 3))  # ababab
+```
+
+- `text: str` — тип параметра, пишется через двоеточие;
+- `-> str` — тип результата, пишется через стрелку после скобок;
+- `:` в конце строки, как обычно, открывает тело функции.
+
+Если написать `:` вместо `->`, будет `SyntaxError`.
+
+Когда функция может вернуть разные типы, перечисли их через `|` («или»). Если
+она ничего не возвращает, пиши `-> None`:
+
+```python
+def find_price(name: str) -> int | str:
+    if name == "tea":
+        return 50
+    return "not found"
+
+
+def greet(name: str) -> None:
+    print(f"Hi, {name}")
+
+
+print(find_price("tea"))   # 50
+print(find_price("milk"))  # not found
+greet("Ann")               # Hi, Ann
 ```
 
 При запуске Python их **не проверяет**, они помогают человеку и редактору.

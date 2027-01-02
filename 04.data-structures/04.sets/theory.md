@@ -40,6 +40,35 @@ cities = {"Орхей", "Бельцы", "Кишинёв"}
 print(sorted(cities))  # ['Бельцы', 'Кишинёв', 'Орхей']
 ```
 
+## Перебор
+
+Множество перебирают обычным `for`, как список. Порядок любой, поэтому для
+предсказуемого вывода добавь `sorted()`:
+
+```python
+colors = {"red", "blue", "green"}
+
+for color in colors:
+    print(color)  # три цвета в любом порядке
+
+for color in sorted(colors):
+    print(color)  # blue, green, red
+```
+
+Индексов нет, поэтому `for i in range(len(colors))` с `colors[i]` не сработает.
+
+Во время перебора нельзя добавлять и удалять значения: будет `RuntimeError`.
+Собери новое множество через comprehension:
+
+```python
+numbers = {1, 2, 3, 4}
+even = {n for n in numbers if n % 2 == 0}
+print(sorted(even))  # [2, 4]
+```
+
+Чтобы узнать, есть ли значение, перебор не нужен, хватит `in`:
+`"red" in colors`.
+
 ## Изменение
 
 ```python
